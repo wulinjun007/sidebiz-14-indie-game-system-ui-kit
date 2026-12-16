@@ -1,0 +1,357 @@
+{
+ "url": "http://127.0.0.1:8914/index.html",
+ "axe_version": "4.14.1",
+ "checks": [
+  {
+   "name": "主菜单 → 设置：压栈并聚焦第一个滑块",
+   "pass": true,
+   "detail": {
+    "stack": "title>settings",
+    "modal": false,
+    "saving": false,
+    "dev": "kbm",
+    "focus": "主音量",
+    "prompts": "Q/E 切页 · Enter 确认 · Esc 返回"
+   }
+  },
+  {
+   "name": "滑块上按 → 调值而不是移动焦点",
+   "pass": true,
+   "detail": {
+    "v": "80"
+   }
+  },
+  {
+   "name": "E 切到下一个设置标签",
+   "pass": true,
+   "detail": {}
+  },
+  {
+   "name": "设置按 Esc 回主菜单，焦点回到「设置」（焦点记忆）",
+   "pass": true,
+   "detail": {
+    "stack": "title",
+    "modal": false,
+    "saving": false,
+    "dev": "kbm",
+    "focus": "设置",
+    "prompts": "Enter 确认 · Esc 返回"
+   }
+  },
+  {
+   "name": "无存档时「继续游戏」不可选，焦点跳到新游戏",
+   "pass": true,
+   "detail": {
+    "stack": "title",
+    "modal": false,
+    "saving": false,
+    "dev": "kbm",
+    "focus": "新游戏",
+    "prompts": "Enter 确认 · Esc 返回"
+   }
+  },
+  {
+   "name": "游戏中按 P 打开暂停，默认焦点「继续」",
+   "pass": true,
+   "detail": {
+    "stack": "title>game>pause",
+    "modal": false,
+    "saving": false,
+    "dev": "kbm",
+    "focus": "继续",
+    "prompts": "Enter 确认 · Esc 返回"
+   }
+  },
+  {
+   "name": "从暂停进入设置，返回回到暂停（不是主菜单）",
+   "pass": true,
+   "detail": {
+    "stack": "title>game>pause",
+    "modal": false,
+    "saving": false,
+    "dev": "kbm",
+    "focus": "设置",
+    "prompts": "Enter 确认 · Esc 返回"
+   }
+  },
+  {
+   "name": "进入存档页",
+   "pass": true,
+   "detail": {
+    "stack": "title>game>pause>save",
+    "modal": false,
+    "saving": false,
+    "dev": "kbm",
+    "focus": "存档 1 · 灯塔",
+    "prompts": "Enter 确认 · Esc 返回"
+   }
+  },
+  {
+   "name": "写入中按 Esc 被拦截（仍在存档页）",
+   "pass": true,
+   "detail": {
+    "stack": "title>game>pause>save",
+    "modal": false,
+    "saving": true,
+    "dev": "kbm",
+    "focus": "存档 1 · 灯塔",
+    "prompts": "Enter 确认 · Esc 返回"
+   }
+  },
+  {
+   "name": "存档失败弹窗出现，默认焦点「重试」",
+   "pass": true,
+   "detail": {
+    "stack": "title>game>pause>save",
+    "modal": true,
+    "saving": false,
+    "dev": "kbm",
+    "focus": "重试",
+    "prompts": "Enter 确认 · Esc 返回"
+   }
+  },
+  {
+   "name": "弹窗里按 Esc 只关闭弹窗，页面仍是存档，焦点回到存档位",
+   "pass": true,
+   "detail": {
+    "stack": "title>game>pause>save",
+    "modal": false,
+    "saving": false,
+    "dev": "kbm",
+    "focus": "存档 1 · 灯塔",
+    "prompts": "Enter 确认 · Esc 返回"
+   }
+  },
+  {
+   "name": "存档成功后主菜单「继续游戏」可用",
+   "pass": true,
+   "detail": {}
+  },
+  {
+   "name": "暂停按 Esc = 继续游戏",
+   "pass": true,
+   "detail": {
+    "stack": "title>game",
+    "modal": false,
+    "saving": false,
+    "dev": "kbm",
+    "focus": "打开背包",
+    "prompts": "Enter 确认 · Esc 返回"
+   }
+  },
+  {
+   "name": "返回主菜单需确认，默认焦点「取消」",
+   "pass": true,
+   "detail": {
+    "stack": "title>game>pause",
+    "modal": true,
+    "saving": false,
+    "dev": "kbm",
+    "focus": "取消",
+    "prompts": "Enter 确认 · Esc 返回"
+   }
+  },
+  {
+   "name": "确认后清空返回栈，有存档时默认焦点「继续游戏」",
+   "pass": true,
+   "detail": {
+    "stack": "title",
+    "modal": false,
+    "saving": false,
+    "dev": "kbm",
+    "focus": "继续游戏",
+    "prompts": "Enter 确认 · Esc 返回"
+   }
+  },
+  {
+   "name": "背包默认焦点第 1 格",
+   "pass": true,
+   "detail": {
+    "stack": "title>game>inv",
+    "modal": false,
+    "saving": false,
+    "dev": "kbm",
+    "focus": "格1",
+    "prompts": "Enter 确认 · Esc 返回"
+   }
+  },
+  {
+   "name": "背包内方向键按位置移动（↓→ 到格7）",
+   "pass": true,
+   "detail": {
+    "stack": "title>game>inv",
+    "modal": false,
+    "saving": false,
+    "dev": "kbm",
+    "focus": "格7",
+    "prompts": "Enter 确认 · Esc 返回"
+   }
+  },
+  {
+   "name": "左越界进入分类栏",
+   "pass": true,
+   "detail": {
+    "stack": "title>game>inv",
+    "modal": false,
+    "saving": false,
+    "dev": "kbm",
+    "focus": "消耗品",
+    "prompts": "Enter 确认 · Esc 返回"
+   }
+  },
+  {
+   "name": "从分类栏回来落在记忆的格子（格6）",
+   "pass": true,
+   "detail": {
+    "stack": "title>game>inv",
+    "modal": false,
+    "saving": false,
+    "dev": "kbm",
+    "focus": "格6",
+    "prompts": "Enter 确认 · Esc 返回"
+   }
+  },
+  {
+   "name": "行尾不换行，焦点停住",
+   "pass": true,
+   "detail": {
+    "stack": "title>game>inv",
+    "modal": false,
+    "saving": false,
+    "dev": "kbm",
+    "focus": "格10",
+    "prompts": "Enter 确认 · Esc 返回"
+   }
+  },
+  {
+   "name": "手柄输入后提示切到 Xbox 图标，焦点进入画面",
+   "pass": true,
+   "detail": {
+    "stack": "title",
+    "modal": false,
+    "saving": false,
+    "dev": "xbox",
+    "focus": "设置",
+    "prompts": "Ⓐ 确认 · Ⓑ 返回"
+   }
+  },
+  {
+   "name": "Ⓐ（按钮 0）确认进入设置",
+   "pass": true,
+   "detail": {
+    "stack": "title>settings",
+    "modal": false,
+    "saving": false,
+    "dev": "xbox",
+    "focus": "主音量",
+    "prompts": "LB/RB 切页 · Ⓐ 确认 · Ⓑ 返回"
+   }
+  },
+  {
+   "name": "RB 切设置标签",
+   "pass": true,
+   "detail": {}
+  },
+  {
+   "name": "Ⓑ（按钮 1）返回主菜单",
+   "pass": true,
+   "detail": {
+    "stack": "title",
+    "modal": false,
+    "saving": false,
+    "dev": "xbox",
+    "focus": "设置",
+    "prompts": "Ⓐ 确认 · Ⓑ 返回"
+   }
+  },
+  {
+   "name": "左摇杆向下移动焦点（带死区 0.5）",
+   "pass": true,
+   "detail": {
+    "stack": "title",
+    "modal": false,
+    "saving": false,
+    "dev": "xbox",
+    "focus": "退出到桌面",
+    "prompts": "Ⓐ 确认 · Ⓑ 返回"
+   }
+  },
+  {
+   "name": "任天堂布局：按钮 1（右）= 确认",
+   "pass": true,
+   "detail": {
+    "stack": "title>settings",
+    "modal": false,
+    "saving": false,
+    "dev": "nin",
+    "focus": "主音量",
+    "prompts": "LB/RB 切页 · Ⓐ 确认（右）· Ⓑ 返回（下）"
+   }
+  },
+  {
+   "name": "任天堂布局：按钮 0（下）= 返回",
+   "pass": true,
+   "detail": {
+    "stack": "title",
+    "modal": false,
+    "saving": false,
+    "dev": "nin",
+    "focus": "设置",
+    "prompts": "Ⓐ 确认（右）· Ⓑ 返回（下）"
+   }
+  },
+  {
+   "name": "伪本地化后有截断，允许两行后减少",
+   "pass": true,
+   "detail": {
+    "c1": "当前画面 6 个按钮，被截断 1 个（省略号；悬停 / 焦点时 title 显示全文）",
+    "c2": "当前画面 6 个按钮，被截断 0 个（允许两行，仍放不下缩到 12px；悬停 / 焦点时 title 显示全文）"
+   }
+  },
+  {
+   "name": "截断按钮带 title 全文",
+   "pass": true,
+   "detail": {}
+  },
+  {
+   "name": "反向对照：无名称按钮被 axe 检出",
+   "pass": true,
+   "detail": {
+    "ids": [
+     "button-name"
+    ]
+   }
+  },
+  {
+   "name": "无页面错误",
+   "pass": true,
+   "detail": []
+  }
+ ],
+ "axe": {
+  "index-initial": [],
+  "inventory": [],
+  "pseudo-two-lines": [],
+  "negative-control": [
+   {
+    "id": "button-name",
+    "impact": "critical",
+    "nodes": 1,
+    "target": [
+     "#neg"
+    ]
+   }
+  ]
+ },
+ "pageErrors": [],
+ "summary": {
+  "checks": 31,
+  "passed": 31,
+  "axe_violations": {
+   "index-initial": 0,
+   "inventory": 0,
+   "pseudo-two-lines": 0,
+   "negative-control": 1
+  }
+ }
+}

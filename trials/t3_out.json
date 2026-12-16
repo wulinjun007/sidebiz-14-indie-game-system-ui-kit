@@ -1,0 +1,100 @@
+{
+ "norigin": "3.4.0",
+ "bundleMs": 91,
+ "bundleKB": 274,
+ "steps": [
+  {
+   "name": "同一行向右 4 次到行尾",
+   "key": "ArrowRight×4",
+   "path": [
+    "it-1",
+    "it-2",
+    "it-3",
+    "it-4"
+   ],
+   "pass": true
+  },
+  {
+   "name": "行尾再向右：不换行",
+   "key": "ArrowRight×1",
+   "path": [
+    "it-4"
+   ],
+   "pass": true
+  },
+  {
+   "name": "向下到第 2 行同列",
+   "key": "ArrowDown×1",
+   "path": [
+    "it-9"
+   ],
+   "pass": true
+  },
+  {
+   "name": "第 2 行向左到行首",
+   "key": "ArrowLeft×4",
+   "path": [
+    "it-8",
+    "it-7",
+    "it-6",
+    "it-5"
+   ],
+   "pass": true
+  },
+  {
+   "name": "行首再向左：跳到左侧标签栏",
+   "key": "ArrowLeft×1",
+   "path": [
+    "tab-wpn"
+   ],
+   "pass": true
+  },
+  {
+   "name": "标签栏向右：回到上次停留的格子（记忆）",
+   "key": "ArrowRight×1",
+   "path": [
+    "it-5"
+   ],
+   "pass": true
+  },
+  {
+   "name": "向下到最后一行",
+   "key": "ArrowDown×2",
+   "path": [
+    "it-10",
+    "it-15"
+   ],
+   "pass": true
+  },
+  {
+   "name": "最后一行向下：进入按钮区",
+   "key": "ArrowDown×1",
+   "path": [
+    "btn-use"
+   ],
+   "pass": true
+  },
+  {
+   "name": "按钮区向上：回到格子区（记忆 it-15）",
+   "key": "ArrowUp×1",
+   "path": [
+    "it-15"
+   ],
+   "pass": true
+  }
+ ],
+ "start": "it-0",
+ "enter": [
+  "enter:it-15"
+ ],
+ "domFocus": {
+  "active": "BODY",
+  "tabbable": 0
+ },
+ "avgKeyMs": 1.5,
+ "pageErrors": [],
+ "summary": {
+  "steps": 9,
+  "passed": 9
+ }
+}

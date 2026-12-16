@@ -1,0 +1,904 @@
+{
+ "pseudo_localization": "3.1.3",
+ "strings": 25,
+ "overflow": {
+  "zh": 0,
+  "en": 6,
+  "pseudo": 13,
+  "pseudo_twoLines": 2,
+  "pseudo_shrinkTo12px": 6
+ },
+ "expand_en_over_zh_width": 1.05,
+ "expand_pseudo_over_en_chars": 1.28,
+ "worst": [
+  {
+   "pos": "设置标签页",
+   "w": 96,
+   "en": "Accessibility",
+   "pseudo": "ȦȦƈƈḗḗşşīƀīŀīŧẏ"
+  },
+  {
+   "pos": "设置项名称",
+   "w": 180,
+   "en": "Subtitle Background Opacity",
+   "pseudo": "Şŭŭƀŧīŧŀḗḗ Ɓȧȧƈķɠřǿǿŭŭƞḓ ǾǾƥȧȧƈīŧẏ"
+  },
+  {
+   "pos": "设置项名称",
+   "w": 180,
+   "en": "Camera Shake Intensity",
+   "pseudo": "Ƈȧȧḿḗḗřȧȧ Şħȧȧķḗḗ Īƞŧḗḗƞşīŧẏ"
+  },
+  {
+   "pos": "背包按钮",
+   "w": 120,
+   "en": "Compare Equipment",
+   "pseudo": "Ƈǿǿḿƥȧȧřḗḗ ḖḖɋŭŭīƥḿḗḗƞŧ"
+  },
+  {
+   "pos": "商店按钮",
+   "w": 140,
+   "en": "Not Enough Gold",
+   "pseudo": "Ƞǿǿŧ ḖḖƞǿǿŭŭɠħ Ɠǿǿŀḓ"
+  },
+  {
+   "pos": "商店按钮",
+   "w": 140,
+   "en": "Confirm Purchase",
+   "pseudo": "Ƈǿǿƞƒīřḿ Ƥŭŭřƈħȧȧşḗḗ"
+  }
+ ],
+ "overflow_by_pos": {
+  "主菜单按钮": {
+   "n": 5,
+   "en": 0,
+   "pseudo": 0
+  },
+  "设置标签页": {
+   "n": 4,
+   "en": 1,
+   "pseudo": 4
+  },
+  "设置项名称": {
+   "n": 4,
+   "en": 2,
+   "pseudo": 2
+  },
+  "背包按钮": {
+   "n": 4,
+   "en": 1,
+   "pseudo": 1
+  },
+  "商店按钮": {
+   "n": 3,
+   "en": 2,
+   "pseudo": 2
+  },
+  "存档提示": {
+   "n": 2,
+   "en": 0,
+   "pseudo": 2
+  },
+  "按键提示": {
+   "n": 3,
+   "en": 0,
+   "pseudo": 2
+  }
+ },
+ "sample": [
+  {
+   "en": "Continue",
+   "pseudo": "Ƈǿǿƞŧīƞŭŭḗḗ"
+  },
+  {
+   "en": "New Game",
+   "pseudo": "Ƞḗḗẇ Ɠȧȧḿḗḗ"
+  },
+  {
+   "en": "Settings",
+   "pseudo": "Şḗḗŧŧīƞɠş"
+  }
+ ],
+ "rows": [
+  {
+   "pos": "主菜单按钮",
+   "w": 200,
+   "zh": "继续游戏",
+   "en": "Continue",
+   "pseudo": "Ƈǿǿƞŧīƞŭŭḗḗ",
+   "zhM": {
+    "over": false,
+    "nat": 198,
+    "fit": 1
+   },
+   "enM": {
+    "over": false,
+    "nat": 198,
+    "fit": 1
+   },
+   "psM": {
+    "over": false,
+    "nat": 198,
+    "fit": 1
+   },
+   "psTwo": {
+    "over": false,
+    "nat": 198,
+    "fit": 1
+   },
+   "psShrink": {
+    "over": false,
+    "nat": 198,
+    "fit": 1
+   }
+  },
+  {
+   "pos": "主菜单按钮",
+   "w": 200,
+   "zh": "新游戏",
+   "en": "New Game",
+   "pseudo": "Ƞḗḗẇ Ɠȧȧḿḗḗ",
+   "zhM": {
+    "over": false,
+    "nat": 198,
+    "fit": 1
+   },
+   "enM": {
+    "over": false,
+    "nat": 198,
+    "fit": 1
+   },
+   "psM": {
+    "over": false,
+    "nat": 198,
+    "fit": 1
+   },
+   "psTwo": {
+    "over": false,
+    "nat": 198,
+    "fit": 1
+   },
+   "psShrink": {
+    "over": false,
+    "nat": 198,
+    "fit": 1
+   }
+  },
+  {
+   "pos": "主菜单按钮",
+   "w": 200,
+   "zh": "设置",
+   "en": "Settings",
+   "pseudo": "Şḗḗŧŧīƞɠş",
+   "zhM": {
+    "over": false,
+    "nat": 198,
+    "fit": 1
+   },
+   "enM": {
+    "over": false,
+    "nat": 198,
+    "fit": 1
+   },
+   "psM": {
+    "over": false,
+    "nat": 198,
+    "fit": 1
+   },
+   "psTwo": {
+    "over": false,
+    "nat": 198,
+    "fit": 1
+   },
+   "psShrink": {
+    "over": false,
+    "nat": 198,
+    "fit": 1
+   }
+  },
+  {
+   "pos": "主菜单按钮",
+   "w": 200,
+   "zh": "制作人员",
+   "en": "Credits",
+   "pseudo": "Ƈřḗḗḓīŧş",
+   "zhM": {
+    "over": false,
+    "nat": 198,
+    "fit": 1
+   },
+   "enM": {
+    "over": false,
+    "nat": 198,
+    "fit": 1
+   },
+   "psM": {
+    "over": false,
+    "nat": 198,
+    "fit": 1
+   },
+   "psTwo": {
+    "over": false,
+    "nat": 198,
+    "fit": 1
+   },
+   "psShrink": {
+    "over": false,
+    "nat": 198,
+    "fit": 1
+   }
+  },
+  {
+   "pos": "主菜单按钮",
+   "w": 200,
+   "zh": "退出到桌面",
+   "en": "Quit to Desktop",
+   "pseudo": "Ɋŭŭīŧ ŧǿǿ Ḓḗḗşķŧǿǿƥ",
+   "zhM": {
+    "over": false,
+    "nat": 198,
+    "fit": 1
+   },
+   "enM": {
+    "over": false,
+    "nat": 198,
+    "fit": 1
+   },
+   "psM": {
+    "over": false,
+    "nat": 198,
+    "fit": 1
+   },
+   "psTwo": {
+    "over": false,
+    "nat": 198,
+    "fit": 1
+   },
+   "psShrink": {
+    "over": false,
+    "nat": 198,
+    "fit": 1
+   }
+  },
+  {
+   "pos": "设置标签页",
+   "w": 96,
+   "zh": "画面",
+   "en": "Graphics",
+   "pseudo": "Ɠřȧȧƥħīƈş",
+   "zhM": {
+    "over": false,
+    "nat": 94,
+    "fit": 1
+   },
+   "enM": {
+    "over": false,
+    "nat": 94,
+    "fit": 1
+   },
+   "psM": {
+    "over": true,
+    "nat": 98,
+    "fit": 1
+   },
+   "psTwo": {
+    "over": false,
+    "nat": 98,
+    "fit": 1
+   },
+   "psShrink": {
+    "over": false,
+    "nat": 94,
+    "fit": 0.9375
+   }
+  },
+  {
+   "pos": "设置标签页",
+   "w": 96,
+   "zh": "音频",
+   "en": "Audio",
+   "pseudo": "ȦȦŭŭḓīǿǿ",
+   "zhM": {
+    "over": false,
+    "nat": 94,
+    "fit": 1
+   },
+   "enM": {
+    "over": false,
+    "nat": 94,
+    "fit": 1
+   },
+   "psM": {
+    "over": true,
+    "nat": 96,
+    "fit": 1
+   },
+   "psTwo": {
+    "over": false,
+    "nat": 96,
+    "fit": 1
+   },
+   "psShrink": {
+    "over": false,
+    "nat": 94,
+    "fit": 0.9375
+   }
+  },
+  {
+   "pos": "设置标签页",
+   "w": 96,
+   "zh": "操作",
+   "en": "Controls",
+   "pseudo": "Ƈǿǿƞŧřǿǿŀş",
+   "zhM": {
+    "over": false,
+    "nat": 94,
+    "fit": 1
+   },
+   "enM": {
+    "over": false,
+    "nat": 94,
+    "fit": 1
+   },
+   "psM": {
+    "over": true,
+    "nat": 107,
+    "fit": 1
+   },
+   "psTwo": {
+    "over": false,
+    "nat": 107,
+    "fit": 1
+   },
+   "psShrink": {
+    "over": false,
+    "nat": 94,
+    "fit": 0.8125
+   }
+  },
+  {
+   "pos": "设置标签页",
+   "w": 96,
+   "zh": "辅助功能",
+   "en": "Accessibility",
+   "pseudo": "ȦȦƈƈḗḗşşīƀīŀīŧẏ",
+   "zhM": {
+    "over": false,
+    "nat": 94,
+    "fit": 1
+   },
+   "enM": {
+    "over": true,
+    "nat": 111,
+    "fit": 1
+   },
+   "psM": {
+    "over": true,
+    "nat": 135,
+    "fit": 1
+   },
+   "psTwo": {
+    "over": false,
+    "nat": 135,
+    "fit": 1
+   },
+   "psShrink": {
+    "over": true,
+    "nat": 107,
+    "fit": 1
+   }
+  },
+  {
+   "pos": "设置项名称",
+   "w": 180,
+   "zh": "垂直同步",
+   "en": "Vertical Sync",
+   "pseudo": "Ṽḗḗřŧīƈȧȧŀ Şẏƞƈ",
+   "zhM": {
+    "over": false,
+    "nat": 178,
+    "fit": 1
+   },
+   "enM": {
+    "over": false,
+    "nat": 178,
+    "fit": 1
+   },
+   "psM": {
+    "over": false,
+    "nat": 178,
+    "fit": 1
+   },
+   "psTwo": {
+    "over": false,
+    "nat": 178,
+    "fit": 1
+   },
+   "psShrink": {
+    "over": false,
+    "nat": 178,
+    "fit": 1
+   }
+  },
+  {
+   "pos": "设置项名称",
+   "w": 180,
+   "zh": "动态模糊",
+   "en": "Motion Blur",
+   "pseudo": "Ḿǿǿŧīǿǿƞ Ɓŀŭŭř",
+   "zhM": {
+    "over": false,
+    "nat": 178,
+    "fit": 1
+   },
+   "enM": {
+    "over": false,
+    "nat": 178,
+    "fit": 1
+   },
+   "psM": {
+    "over": false,
+    "nat": 178,
+    "fit": 1
+   },
+   "psTwo": {
+    "over": false,
+    "nat": 178,
+    "fit": 1
+   },
+   "psShrink": {
+    "over": false,
+    "nat": 178,
+    "fit": 1
+   }
+  },
+  {
+   "pos": "设置项名称",
+   "w": 180,
+   "zh": "字幕背景不透明度",
+   "en": "Subtitle Background Opacity",
+   "pseudo": "Şŭŭƀŧīŧŀḗḗ Ɓȧȧƈķɠřǿǿŭŭƞḓ ǾǾƥȧȧƈīŧẏ",
+   "zhM": {
+    "over": false,
+    "nat": 178,
+    "fit": 1
+   },
+   "enM": {
+    "over": true,
+    "nat": 226,
+    "fit": 1
+   },
+   "psM": {
+    "over": true,
+    "nat": 299,
+    "fit": 1
+   },
+   "psTwo": {
+    "over": true,
+    "nat": 178,
+    "fit": 1
+   },
+   "psShrink": {
+    "over": true,
+    "nat": 230,
+    "fit": 1
+   }
+  },
+  {
+   "pos": "设置项名称",
+   "w": 180,
+   "zh": "镜头晃动强度",
+   "en": "Camera Shake Intensity",
+   "pseudo": "Ƈȧȧḿḗḗřȧȧ Şħȧȧķḗḗ Īƞŧḗḗƞşīŧẏ",
+   "zhM": {
+    "over": false,
+    "nat": 178,
+    "fit": 1
+   },
+   "enM": {
+    "over": true,
+    "nat": 195,
+    "fit": 1
+   },
+   "psM": {
+    "over": true,
+    "nat": 249,
+    "fit": 1
+   },
+   "psTwo": {
+    "over": false,
+    "nat": 178,
+    "fit": 1
+   },
+   "psShrink": {
+    "over": true,
+    "nat": 193,
+    "fit": 1
+   }
+  },
+  {
+   "pos": "背包按钮",
+   "w": 120,
+   "zh": "使用",
+   "en": "Use",
+   "pseudo": "ŬŬşḗḗ",
+   "zhM": {
+    "over": false,
+    "nat": 118,
+    "fit": 1
+   },
+   "enM": {
+    "over": false,
+    "nat": 118,
+    "fit": 1
+   },
+   "psM": {
+    "over": false,
+    "nat": 118,
+    "fit": 1
+   },
+   "psTwo": {
+    "over": false,
+    "nat": 118,
+    "fit": 1
+   },
+   "psShrink": {
+    "over": false,
+    "nat": 118,
+    "fit": 1
+   }
+  },
+  {
+   "pos": "背包按钮",
+   "w": 120,
+   "zh": "丢弃",
+   "en": "Discard",
+   "pseudo": "Ḓīşƈȧȧřḓ",
+   "zhM": {
+    "over": false,
+    "nat": 118,
+    "fit": 1
+   },
+   "enM": {
+    "over": false,
+    "nat": 118,
+    "fit": 1
+   },
+   "psM": {
+    "over": false,
+    "nat": 118,
+    "fit": 1
+   },
+   "psTwo": {
+    "over": false,
+    "nat": 118,
+    "fit": 1
+   },
+   "psShrink": {
+    "over": false,
+    "nat": 118,
+    "fit": 1
+   }
+  },
+  {
+   "pos": "背包按钮",
+   "w": 120,
+   "zh": "全部出售",
+   "en": "Sell All",
+   "pseudo": "Şḗḗŀŀ ȦȦŀŀ",
+   "zhM": {
+    "over": false,
+    "nat": 118,
+    "fit": 1
+   },
+   "enM": {
+    "over": false,
+    "nat": 118,
+    "fit": 1
+   },
+   "psM": {
+    "over": false,
+    "nat": 118,
+    "fit": 1
+   },
+   "psTwo": {
+    "over": false,
+    "nat": 118,
+    "fit": 1
+   },
+   "psShrink": {
+    "over": false,
+    "nat": 118,
+    "fit": 1
+   }
+  },
+  {
+   "pos": "背包按钮",
+   "w": 120,
+   "zh": "装备对比",
+   "en": "Compare Equipment",
+   "pseudo": "Ƈǿǿḿƥȧȧřḗḗ ḖḖɋŭŭīƥḿḗḗƞŧ",
+   "zhM": {
+    "over": false,
+    "nat": 118,
+    "fit": 1
+   },
+   "enM": {
+    "over": true,
+    "nat": 171,
+    "fit": 1
+   },
+   "psM": {
+    "over": true,
+    "nat": 229,
+    "fit": 1
+   },
+   "psTwo": {
+    "over": false,
+    "nat": 130,
+    "fit": 1
+   },
+   "psShrink": {
+    "over": true,
+    "nat": 177,
+    "fit": 1
+   }
+  },
+  {
+   "pos": "商店按钮",
+   "w": 140,
+   "zh": "购买",
+   "en": "Purchase",
+   "pseudo": "Ƥŭŭřƈħȧȧşḗḗ",
+   "zhM": {
+    "over": false,
+    "nat": 138,
+    "fit": 1
+   },
+   "enM": {
+    "over": false,
+    "nat": 138,
+    "fit": 1
+   },
+   "psM": {
+    "over": false,
+    "nat": 138,
+    "fit": 1
+   },
+   "psTwo": {
+    "over": false,
+    "nat": 138,
+    "fit": 1
+   },
+   "psShrink": {
+    "over": false,
+    "nat": 138,
+    "fit": 1
+   }
+  },
+  {
+   "pos": "商店按钮",
+   "w": 140,
+   "zh": "金币不足",
+   "en": "Not Enough Gold",
+   "pseudo": "Ƞǿǿŧ ḖḖƞǿǿŭŭɠħ Ɠǿǿŀḓ",
+   "zhM": {
+    "over": false,
+    "nat": 138,
+    "fit": 1
+   },
+   "enM": {
+    "over": true,
+    "nat": 147,
+    "fit": 1
+   },
+   "psM": {
+    "over": true,
+    "nat": 200,
+    "fit": 1
+   },
+   "psTwo": {
+    "over": true,
+    "nat": 138,
+    "fit": 1
+   },
+   "psShrink": {
+    "over": true,
+    "nat": 156,
+    "fit": 1
+   }
+  },
+  {
+   "pos": "商店按钮",
+   "w": 140,
+   "zh": "确认购买",
+   "en": "Confirm Purchase",
+   "pseudo": "Ƈǿǿƞƒīřḿ Ƥŭŭřƈħȧȧşḗḗ",
+   "zhM": {
+    "over": false,
+    "nat": 138,
+    "fit": 1
+   },
+   "enM": {
+    "over": true,
+    "nat": 152,
+    "fit": 1
+   },
+   "psM": {
+    "over": true,
+    "nat": 192,
+    "fit": 1
+   },
+   "psTwo": {
+    "over": false,
+    "nat": 138,
+    "fit": 1
+   },
+   "psShrink": {
+    "over": true,
+    "nat": 150,
+    "fit": 1
+   }
+  },
+  {
+   "pos": "存档提示",
+   "w": 260,
+   "zh": "存档失败，请重试",
+   "en": "Save failed. Please try again.",
+   "pseudo": "Şȧȧṽḗḗ ƒȧȧīŀḗḗḓ. Ƥŀḗḗȧȧşḗḗ ŧřẏ ȧȧɠȧȧīƞ.",
+   "zhM": {
+    "over": false,
+    "nat": 258,
+    "fit": 1
+   },
+   "enM": {
+    "over": false,
+    "nat": 258,
+    "fit": 1
+   },
+   "psM": {
+    "over": true,
+    "nat": 318,
+    "fit": 1
+   },
+   "psTwo": {
+    "over": false,
+    "nat": 258,
+    "fit": 1
+   },
+   "psShrink": {
+    "over": false,
+    "nat": 258,
+    "fit": 0.75
+   }
+  },
+  {
+   "pos": "存档提示",
+   "w": 260,
+   "zh": "存储空间不足",
+   "en": "Not enough storage space",
+   "pseudo": "Ƞǿǿŧ ḗḗƞǿǿŭŭɠħ şŧǿǿřȧȧɠḗḗ şƥȧȧƈḗḗ",
+   "zhM": {
+    "over": false,
+    "nat": 258,
+    "fit": 1
+   },
+   "enM": {
+    "over": false,
+    "nat": 258,
+    "fit": 1
+   },
+   "psM": {
+    "over": true,
+    "nat": 297,
+    "fit": 1
+   },
+   "psTwo": {
+    "over": false,
+    "nat": 258,
+    "fit": 1
+   },
+   "psShrink": {
+    "over": false,
+    "nat": 258,
+    "fit": 0.8125
+   }
+  },
+  {
+   "pos": "按键提示",
+   "w": 110,
+   "zh": "Ⓐ 确认",
+   "en": "Ⓐ Confirm",
+   "pseudo": "Ⓐ Ƈǿǿƞƒīřḿ",
+   "zhM": {
+    "over": false,
+    "nat": 108,
+    "fit": 1
+   },
+   "enM": {
+    "over": false,
+    "nat": 108,
+    "fit": 1
+   },
+   "psM": {
+    "over": true,
+    "nat": 111,
+    "fit": 1
+   },
+   "psTwo": {
+    "over": false,
+    "nat": 108,
+    "fit": 1
+   },
+   "psShrink": {
+    "over": false,
+    "nat": 108,
+    "fit": 0.9375
+   }
+  },
+  {
+   "pos": "按键提示",
+   "w": 110,
+   "zh": "Ⓑ 返回",
+   "en": "Ⓑ Back",
+   "pseudo": "Ⓑ Ɓȧȧƈķ",
+   "zhM": {
+    "over": false,
+    "nat": 108,
+    "fit": 1
+   },
+   "enM": {
+    "over": false,
+    "nat": 108,
+    "fit": 1
+   },
+   "psM": {
+    "over": false,
+    "nat": 108,
+    "fit": 1
+   },
+   "psTwo": {
+    "over": false,
+    "nat": 108,
+    "fit": 1
+   },
+   "psShrink": {
+    "over": false,
+    "nat": 108,
+    "fit": 1
+   }
+  },
+  {
+   "pos": "按键提示",
+   "w": 110,
+   "zh": "Ⓨ 详情",
+   "en": "Ⓨ Details",
+   "pseudo": "Ⓨ Ḓḗḗŧȧȧīŀş",
+   "zhM": {
+    "over": false,
+    "nat": 108,
+    "fit": 1
+   },
+   "enM": {
+    "over": false,
+    "nat": 108,
+    "fit": 1
+   },
+   "psM": {
+    "over": true,
+    "nat": 119,
+    "fit": 1
+   },
+   "psTwo": {
+    "over": false,
+    "nat": 108,
+    "fit": 1
+   },
+   "psShrink": {
+    "over": false,
+    "nat": 108,
+    "fit": 0.875
+   }
+  }
+ ]
+}

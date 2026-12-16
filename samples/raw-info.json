@@ -1,0 +1,236 @@
+{
+ "WICG/spatial-navigation": {
+  "full": "WICG/spatial-navigation",
+  "stars": "224",
+  "lic": "NOASSERTION",
+  "archived": "true",
+  "desc": "Directional focus navigation with arrow keys",
+  "sha": "294a273d7b88748566a27961fd90c5acdc238ad9",
+  "date": "2026-03-23T14:17:20Z"
+ },
+ "bbc/lrud": {
+  "full": "bbc/lrud",
+  "stars": "104",
+  "lic": "Apache-2.0",
+  "archived": "true",
+  "desc": "Left, Right, Up, Down. A spatial navigation library for devices with input via directional controls.",
+  "sha": "92c050db5294f4d7d074b160fbbc259ae679a6e3",
+  "date": "2023-06-27T13:47:54Z"
+ },
+ "NoriginMedia/Norigin-Spatial-Navigation": {
+  "full": "NoriginMedia/Norigin-Spatial-Navigation",
+  "stars": "505",
+  "lic": "MIT",
+  "archived": "false",
+  "desc": "React Hooks based Spatial Navigation (Key & Remote Control Navigation) / Web Browsers, Smart TVs and Connected TVs",
+  "sha": "fa336cd33017de32a62b58549e0e8d91ffe4cbcb",
+  "date": "2026-11-17T14:24:41Z"
+ },
+ "luke-chang/js-spatial-navigation": {
+  "full": "luke-chang/js-spatial-navigation",
+  "stars": "434",
+  "lic": "MPL-2.0",
+  "archived": "false",
+  "desc": "A javascript-based implementation of Spatial Navigation.",
+  "sha": "b3539758b31d4d5df40de5da5942a4bb92b947bc",
+  "date": "2022-03-02T11:36:10Z"
+ },
+ "statelyai/xstate": {
+  "full": "statelyai/xstate",
+  "stars": "30659",
+  "lic": "MIT",
+  "archived": "false",
+  "desc": "State machines, statecharts, and actors for complex logic",
+  "sha": "3d47cfc2016098a8034de5ab6cd3f0152a8a50a1",
+  "date": "2026-12-16T01:12:05Z"
+ },
+ "tryggvigy/pseudo-localization": {
+  "full": "tryggvigy/pseudo-localization",
+  "stars": "141",
+  "lic": "MIT",
+  "archived": "false",
+  "desc": "Dynamic pseudo-localization in the browser and nodejs",
+  "sha": "5f87b7d10e2ca78eee20efe8a89807928910b187",
+  "date": "2026-09-24T20:41:10Z"
+ },
+ "projectfluent/fluent.js": {
+  "full": "projectfluent/fluent.js",
+  "stars": "1012",
+  "lic": "Apache-2.0",
+  "archived": "false",
+  "desc": "JavaScript implementation of Project Fluent",
+  "sha": "9a925d2a38b893be735ff4429be8ad62132a204d",
+  "date": "2026-01-10T10:08:05Z"
+ },
+ "i18next/i18next": {
+  "full": "i18next/i18next",
+  "stars": "8673",
+  "lic": "MIT",
+  "archived": "false",
+  "desc": "Your site or app in more languages. Every text in a plain file in your repo.",
+  "sha": "cd5777939e45b9d29e31db5d4489eb5c1090e8d6",
+  "date": "2026-12-15T15:28:18Z"
+ },
+ "mdqinc/SDL_GameControllerDB": {
+  "full": "mdqinc/SDL_GameControllerDB",
+  "stars": "1813",
+  "lic": "Zlib",
+  "archived": "false",
+  "desc": "A community sourced database of game controller mappings to be used with SDL Game Controller functionality",
+  "sha": "060d36025027e37b56bf84bb7d98c3cda66c1bdf",
+  "date": "2026-12-16T14:36:32Z"
+ },
+ "alvaromontoro/gamecontroller.js": {
+  "full": "alvaromontoro/gamecontroller.js",
+  "stars": "271",
+  "lic": "MIT",
+  "archived": "false",
+  "desc": "A JavaScript library that lets you handle, configure, and use gamepads and controllers on a browser, using the Gamepad API",
+  "sha": "a97889aeb587ee7954b46ef7c6dd1a73cf8e7e7a",
+  "date": "2022-01-01T23:04:43Z"
+ },
+ "godotengine/godot-demo-projects": {
+  "full": "godotengine/godot-demo-projects",
+  "stars": "9967",
+  "lic": "MIT",
+  "archived": "false",
+  "desc": "Demonstration and Template Projects",
+  "sha": "64e8cd6dd1495acf1dfa1461d632b9b18abeab0e",
+  "date": "2026-12-11T19:03:55Z"
+ },
+ "godotengine/godot": {
+  "full": "godotengine/godot",
+  "stars": "122279",
+  "lic": "MIT",
+  "archived": "false",
+  "desc": "Godot Engine – Multi-platform 2D and 3D game engine",
+  "sha": "4e91a806c8bd3b28659ab27f64f79a7e8697b58c",
+  "date": "2026-12-16T15:32:12Z"
+ },
+ "mikke89/RmlUi": {
+  "full": "mikke89/RmlUi",
+  "stars": "4741",
+  "lic": "MIT",
+  "archived": "false",
+  "desc": "RmlUi - The HTML/CSS User Interface library evolved",
+  "sha": "8f7729032e65c6c805c13c432f8f8e27d492f1f8",
+  "date": "2026-12-12T23:55:46Z"
+ },
+ "ocornut/imgui": {
+  "full": "ocornut/imgui",
+  "stars": "77505",
+  "lic": "MIT",
+  "archived": "false",
+  "desc": "Dear ImGui: Bloat-free Graphical User interface for C++ with minimal dependencies",
+  "sha": "8dde375683cea5269785c31aa8f9e506f4ecce1d",
+  "date": "2026-12-16T19:29:33Z"
+ },
+ "bevyengine/bevy": {
+  "full": "bevyengine/bevy",
+  "stars": "50523",
+  "lic": "Apache-2.0",
+  "archived": "false",
+  "desc": "A refreshingly simple data-driven game engine built in Rust",
+  "sha": "023828c99f1117dbe3bf05eeee2b545eef73dea2",
+  "date": "2026-12-16T21:19:21Z"
+ },
+ "libgdx/libgdx": {
+  "full": "libgdx/libgdx",
+  "stars": "25623",
+  "lic": "Apache-2.0",
+  "archived": "false",
+  "desc": "Desktop/Android/HTML5/iOS Java game development framework",
+  "sha": "3879c4e3d59ce0bb483fa0d4c1e751c6748daf73",
+  "date": "2026-12-12T04:21:35Z"
+ },
+ "phaserjs/phaser": {
+  "full": "phaserjs/phaser",
+  "stars": "41077",
+  "lic": "MIT",
+  "archived": "false",
+  "desc": "Phaser is a fun, free and fast game framework for making HTML5 games for desktop and mobile web browsers.",
+  "sha": "f23171b8caf432b53c2600fe4bfdb40a608ea08e",
+  "date": "2026-12-10T16:15:03Z"
+ },
+ "raysan5/raygui": {
+  "full": "raysan5/raygui",
+  "stars": "5329",
+  "lic": "Zlib",
+  "archived": "false",
+  "desc": "A simple and easy-to-use immediate-mode gui library",
+  "sha": "592ca12771d9c473cf8ea6a6533481e2184d3c4c",
+  "date": "2026-12-15T17:58:40Z"
+ },
+ "gdquest-demos/godot-open-rpg": {
+  "full": "gdquest-demos/godot-open-rpg",
+  "stars": "3115",
+  "lic": "MIT",
+  "archived": "false",
+  "desc": "Learn to create turn-based combat with this Open Source RPG demo ⚔",
+  "sha": "d59f2f71bc046ac53239a4e590861269e7100a36",
+  "date": "2026-10-13T17:49:52Z"
+ },
+ "heroiclabs/nakama": {
+  "full": "heroiclabs/nakama",
+  "stars": "13891",
+  "lic": "Apache-2.0",
+  "archived": "false",
+  "desc": "Scalable open-source game backend server: multiplayer, matchmaking, leaderboards, chat, and social features for games.",
+  "sha": "e419c910028ca50ebb07997c617d61206c4ed084",
+  "date": "2026-12-15T19:07:39Z"
+ },
+ "MonoGame/MonoGame": {
+  "full": "MonoGame/MonoGame",
+  "stars": "14728",
+  "lic": "NOASSERTION",
+  "archived": "false",
+  "desc": "One framework for creating powerful cross-platform games.",
+  "sha": "d674f48df4218e00b701ff4556a45c2ae7219bc9",
+  "date": "2026-12-15T18:06:25Z"
+ },
+ "yarnspinnertool/YarnSpinner": {
+  "full": "YarnSpinnerTool/YarnSpinner",
+  "stars": "2896",
+  "lic": "MIT",
+  "archived": "false",
+  "desc": "The core compiler and engine-agnostic components for Yarn Spinner, the friendly dialogue tool.",
+  "sha": "c62bb453813c0c8b3fbeb2f0d9d2c897b87ab7e9",
+  "date": "2026-12-15T23:07:45Z"
+ },
+ "inkle/ink": {
+  "full": "inkle/ink",
+  "stars": "5146",
+  "lic": "MIT",
+  "archived": "false",
+  "desc": "inkle's open source scripting language for writing interactive narrative.",
+  "sha": "4011b8c0a01828c61dd2331613c1038a3a5f294b",
+  "date": "2026-11-16T16:21:05Z"
+ },
+ "formatjs/formatjs": {
+  "full": "formatjs/formatjs",
+  "stars": "14770",
+  "lic": null,
+  "archived": "false",
+  "desc": "The monorepo home to all of the FormatJS related libraries, most notably react-intl.",
+  "sha": "d18ee3b78298a6f860ef05b432728ea8862378f3",
+  "date": "2026-12-16T15:13:55Z"
+ },
+ "libsdl-org/SDL": {
+  "full": "libsdl-org/SDL",
+  "stars": "17218",
+  "lic": "Zlib",
+  "archived": "false",
+  "desc": "Simple DirectMedia Layer",
+  "sha": "517818ba0b62a310c13475460c1e297cc40c7905",
+  "date": "2026-12-16T21:31:12Z"
+ },
+ "Unity-Technologies/InputSystem": {
+  "full": "Unity-Technologies/InputSystem",
+  "stars": "1527",
+  "lic": "NOASSERTION",
+  "archived": "false",
+  "desc": "An efficient and versatile input system for Unity.",
+  "sha": "2fdaceac36f14640cfd84705f6a1066ea8fcc1a8",
+  "date": "2026-12-03T13:52:22Z"
+ }
+}

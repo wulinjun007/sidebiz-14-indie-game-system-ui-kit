@@ -1,0 +1,227 @@
+{
+ "queried_at": "2026-12-17 06:27–06:29（上海时间）",
+ "method": "searchRepositories 取元数据 + listCommits(perPage=1) 取默认分支最新提交",
+ "count": 20,
+ "repos": [
+  {
+   "rank": 1,
+   "name": "statelyai/xstate",
+   "url": "https://github.com/statelyai/xstate",
+   "latest_commit": "3d47cfc2016098a8034de5ab6cd3f0152a8a50a1",
+   "commit_date": "2026-12-16",
+   "stars": 30659,
+   "license": "MIT",
+   "score": 90,
+   "status": "实测通过"
+  },
+  {
+   "rank": 2,
+   "name": "NoriginMedia/Norigin-Spatial-Navigation",
+   "url": "https://github.com/NoriginMedia/Norigin-Spatial-Navigation",
+   "latest_commit": "fa336cd33017de32a62b58549e0e8d91ffe4cbcb",
+   "commit_date": "2026-11-17",
+   "stars": 505,
+   "license": "MIT",
+   "score": 85,
+   "status": "实测通过"
+  },
+  {
+   "rank": 3,
+   "name": "tryggvigy/pseudo-localization",
+   "url": "https://github.com/tryggvigy/pseudo-localization",
+   "latest_commit": "5f87b7d10e2ca78eee20efe8a89807928910b187",
+   "commit_date": "2026-09-25",
+   "stars": 141,
+   "license": "MIT",
+   "score": 81,
+   "status": "实测通过"
+  },
+  {
+   "rank": 4,
+   "name": "mdqinc/SDL_GameControllerDB",
+   "url": "https://github.com/mdqinc/SDL_GameControllerDB",
+   "latest_commit": "060d36025027e37b56bf84bb7d98c3cda66c1bdf",
+   "commit_date": "2026-12-16",
+   "stars": 1813,
+   "license": "Zlib",
+   "score": 78,
+   "status": "实测通过"
+  },
+  {
+   "rank": 5,
+   "name": "godotengine/godot-demo-projects",
+   "url": "https://github.com/godotengine/godot-demo-projects",
+   "latest_commit": "64e8cd6dd1495acf1dfa1461d632b9b18abeab0e",
+   "commit_date": "2026-12-12",
+   "stars": 9967,
+   "license": "MIT",
+   "score": 77,
+   "status": "源码或文档可见"
+  },
+  {
+   "rank": 6,
+   "name": "godotengine/godot",
+   "url": "https://github.com/godotengine/godot",
+   "latest_commit": "4e91a806c8bd3b28659ab27f64f79a7e8697b58c",
+   "commit_date": "2026-12-16",
+   "stars": 122279,
+   "license": "MIT",
+   "score": 76,
+   "status": "源码或文档可见"
+  },
+  {
+   "rank": 7,
+   "name": "mikke89/RmlUi",
+   "url": "https://github.com/mikke89/RmlUi",
+   "latest_commit": "8f7729032e65c6c805c13c432f8f8e27d492f1f8",
+   "commit_date": "2026-12-13",
+   "stars": 4741,
+   "license": "MIT",
+   "score": 75,
+   "status": "源码或文档可见"
+  },
+  {
+   "rank": 8,
+   "name": "i18next/i18next",
+   "url": "https://github.com/i18next/i18next",
+   "latest_commit": "cd5777939e45b9d29e31db5d4489eb5c1090e8d6",
+   "commit_date": "2026-12-15",
+   "stars": 8673,
+   "license": "MIT",
+   "score": 74,
+   "status": "源码或文档可见"
+  },
+  {
+   "rank": 9,
+   "name": "projectfluent/fluent.js",
+   "url": "https://github.com/projectfluent/fluent.js",
+   "latest_commit": "9a925d2a38b893be735ff4429be8ad62132a204d",
+   "commit_date": "2026-01-10",
+   "stars": 1012,
+   "license": "Apache-2.0",
+   "score": 72,
+   "status": "源码或文档可见"
+  },
+  {
+   "rank": 10,
+   "name": "ocornut/imgui",
+   "url": "https://github.com/ocornut/imgui",
+   "latest_commit": "8dde375683cea5269785c31aa8f9e506f4ecce1d",
+   "commit_date": "2026-12-17",
+   "stars": 77505,
+   "license": "MIT",
+   "score": 70,
+   "status": "源码或文档可见"
+  },
+  {
+   "rank": 11,
+   "name": "Unity-Technologies/InputSystem",
+   "url": "https://github.com/Unity-Technologies/InputSystem",
+   "latest_commit": "2fdaceac36f14640cfd84705f6a1066ea8fcc1a8",
+   "commit_date": "2026-12-03",
+   "stars": 1527,
+   "license": "NOASSERTION（Unity Companion License）",
+   "score": 70,
+   "status": "源码或文档可见"
+  },
+  {
+   "rank": 12,
+   "name": "bevyengine/bevy",
+   "url": "https://github.com/bevyengine/bevy",
+   "latest_commit": "023828c99f1117dbe3bf05eeee2b545eef73dea2",
+   "commit_date": "2026-12-17",
+   "stars": 50523,
+   "license": "Apache-2.0",
+   "score": 67,
+   "status": "源码或文档可见"
+  },
+  {
+   "rank": 13,
+   "name": "formatjs/formatjs",
+   "url": "https://github.com/formatjs/formatjs",
+   "latest_commit": "d18ee3b78298a6f860ef05b432728ea8862378f3",
+   "commit_date": "2026-12-16",
+   "stars": 14770,
+   "license": "未声明 SPDX（各子包 MIT，见 package.json）",
+   "score": 66,
+   "status": "源码或文档可见"
+  },
+  {
+   "rank": 14,
+   "name": "gdquest-demos/godot-open-rpg",
+   "url": "https://github.com/gdquest-demos/godot-open-rpg",
+   "latest_commit": "d59f2f71bc046ac53239a4e590861269e7100a36",
+   "commit_date": "2026-10-14",
+   "stars": 3115,
+   "license": "MIT",
+   "score": 66,
+   "status": "源码或文档可见"
+  },
+  {
+   "rank": 15,
+   "name": "luke-chang/js-spatial-navigation",
+   "url": "https://github.com/luke-chang/js-spatial-navigation",
+   "latest_commit": "b3539758b31d4d5df40de5da5942a4bb92b947bc",
+   "commit_date": "2022-03-02",
+   "stars": 434,
+   "license": "MPL-2.0",
+   "score": 65,
+   "status": "源码或文档可见"
+  },
+  {
+   "rank": 16,
+   "name": "phaserjs/phaser",
+   "url": "https://github.com/phaserjs/phaser",
+   "latest_commit": "f23171b8caf432b53c2600fe4bfdb40a608ea08e",
+   "commit_date": "2026-12-11",
+   "stars": 41077,
+   "license": "MIT",
+   "score": 63,
+   "status": "源码或文档可见"
+  },
+  {
+   "rank": 17,
+   "name": "libgdx/libgdx",
+   "url": "https://github.com/libgdx/libgdx",
+   "latest_commit": "3879c4e3d59ce0bb483fa0d4c1e751c6748daf73",
+   "commit_date": "2026-12-12",
+   "stars": 25623,
+   "license": "Apache-2.0",
+   "score": 62,
+   "status": "源码或文档可见"
+  },
+  {
+   "rank": 18,
+   "name": "alvaromontoro/gamecontroller.js",
+   "url": "https://github.com/alvaromontoro/gamecontroller.js",
+   "latest_commit": "a97889aeb587ee7954b46ef7c6dd1a73cf8e7e7a",
+   "commit_date": "2022-01-02",
+   "stars": 271,
+   "license": "MIT",
+   "score": 62,
+   "status": "源码或文档可见"
+  },
+  {
+   "rank": 19,
+   "name": "raysan5/raygui",
+   "url": "https://github.com/raysan5/raygui",
+   "latest_commit": "592ca12771d9c473cf8ea6a6533481e2184d3c4c",
+   "commit_date": "2026-12-16",
+   "stars": 5329,
+   "license": "Zlib",
+   "score": 58,
+   "status": "源码或文档可见"
+  },
+  {
+   "rank": 20,
+   "name": "MonoGame/MonoGame",
+   "url": "https://github.com/MonoGame/MonoGame",
+   "latest_commit": "d674f48df4218e00b701ff4556a45c2ae7219bc9",
+   "commit_date": "2026-12-16",
+   "stars": 14728,
+   "license": "NOASSERTION（Ms-PL 与 MIT 混合，见仓库 LICENSE）",
+   "score": 57,
+   "status": "源码或文档可见"
+  }
+ ]
+}

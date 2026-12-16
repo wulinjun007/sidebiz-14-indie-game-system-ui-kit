@@ -1,0 +1,41 @@
+// t3：Norigin Spatial Navigation 在 Chrome 中的背包焦点导航实测
+import { chromium } from 'playwright-core';
+import { build } from 'esbuild';
+import fs from 'fs';
+const ver = JSON.parse(fs.readFileSync(new URL('./node_modules/@noriginmedia/norigin-spatial-navigation/package.json', import.meta.url))).version;
+fs.mkdirSync(new URL('./out/', import.meta.url), { recursive: true });
+const t0 = performance.now();
+await build({ entryPoints: [new URL('./t3_app.jsx', import.meta.url).pathname], bundle: true, outfile: new URL('./out/t3_bundle.js', import.meta.url).pathname, define: { 'process.env.NODE_ENV': '"production"' }, minify: true, jsx: 'automatic', logLevel: 'error' });
+const bundleMs = +(performance.now() - t0).toFixed(0);
+const js = fs.readFileSync(new URL('./out/t3_bundle.js', import.meta.url), 'utf8');
+const b = await chromium.launch({ executablePath: '/usr/bin/google-chrome', args: ['--no-sandbox'] });
+const p = await b.newPage({ viewport: { width: 900, height: 500 } });
+const errs = []; p.on('pageerror', e => errs.push(String(e)));
+await p.setContent('<!doctype html><html><body><div id="root"></div></body></html>');
+await p.addScriptTag({ content: js }); await p.waitForTimeout(300);
+const cur = () => p.evaluate(() => window.__cur());
+async function press(k, n = 1) { const path = []; for (let i = 0; i < n; i++) { await p.keyboard.press(k); await p.waitForTimeout(30); path.push(await cur()); } return path; }
+const out = { norigin: ver, bundleMs, bundleKB: Math.round(js.length / 1024), steps: [] };
+const step = async (name, k, n, expect) => { const path = await press(k, n); const last = path.at(-1); out.steps.push({ name, key: k + '×' + n, path, pass: expect(last, path) }); };
+out.start = await cur();
+await step('同一行向右 4 次到行尾', 'ArrowRight', 4, l => l === 'it-4');
+await step('行尾再向右：不换行', 'ArrowRight', 1, l => l === 'it-4');
+await step('向下到第 2 行同列', 'ArrowDown', 1, l => l === 'it-9');
+await step('第 2 行向左到行首', 'ArrowLeft', 4, l => l === 'it-5');
+await step('行首再向左：跳到左侧标签栏', 'ArrowLeft', 1, l => l.startsWith('tab-'));
+await step('标签栏向右：回到上次停留的格子（记忆）', 'ArrowRight', 1, l => l === 'it-5');
+await step('向下到最后一行', 'ArrowDown', 2, l => l === 'it-15');
+await step('最后一行向下：进入按钮区', 'ArrowDown', 1, l => l.startsWith('btn-'));
+await step('按钮区向上：回到格子区（记忆 it-15）', 'ArrowUp', 1, l => l === 'it-15');
+await p.evaluate(() => window.__log.length = 0);
+await p.keyboard.press('Enter'); out.enter = await p.evaluate(() => window.__log.slice());
+out.domFocus = await p.evaluate(() => ({ active: document.activeElement.tagName, tabbable: document.querySelectorAll('[tabindex]').length }));
+// 按键耗时
+const t1 = performance.now(); for (let i = 0; i < 40; i++) await p.keyboard.press(i % 2 ? 'ArrowLeft' : 'ArrowRight'); out.avgKeyMs = +((performance.now() - t1) / 40).toFixed(1);
+out.pageErrors = errs;
+out.summary = { steps: out.steps.length, passed: out.steps.filter(s => s.pass).length };
+await p.screenshot({ path: new URL('../screenshots/t3-norigin.png', import.meta.url).pathname });
+fs.writeFileSync(new URL('./t3_out.json', import.meta.url), JSON.stringify(out, null, 1));
+for (const s of out.steps) console.log(s.pass ? 'PASS' : 'FAIL', s.name, s.path.join('→'));
+console.log(JSON.stringify({ start: out.start, enter: out.enter, dom: out.domFocus, avgKeyMs: out.avgKeyMs, bundleMs, errs }));
+await b.close();

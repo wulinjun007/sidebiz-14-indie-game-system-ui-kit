@@ -1,0 +1,883 @@
+{
+ "xstate": "5.33.5",
+ "cases": [
+  {
+   "name": "修复前｜设置从主菜单进入，返回回到主菜单",
+   "pass": true,
+   "detail": [
+    "title"
+   ],
+   "trace": [
+    {
+     "e": "OPEN:settings",
+     "stack": "title>settings",
+     "nav": "idle",
+     "save": "ready",
+     "shop": "browsing"
+    },
+    {
+     "e": "TAB",
+     "stack": "title>settings",
+     "nav": "idle",
+     "save": "ready",
+     "shop": "browsing"
+    },
+    {
+     "e": "BACK",
+     "stack": "title",
+     "nav": "idle",
+     "save": "ready",
+     "shop": "browsing"
+    }
+   ]
+  },
+  {
+   "name": "修复前｜设置从暂停进入，返回回到暂停而不是主菜单",
+   "pass": true,
+   "detail": [
+    "title",
+    "game",
+    "pause"
+   ],
+   "trace": [
+    {
+     "e": "START",
+     "stack": "title>game",
+     "nav": "idle",
+     "save": "ready",
+     "shop": "browsing"
+    },
+    {
+     "e": "OPEN:pause",
+     "stack": "title>game>pause",
+     "nav": "idle",
+     "save": "ready",
+     "shop": "browsing"
+    },
+    {
+     "e": "OPEN:settings",
+     "stack": "title>game>pause>settings",
+     "nav": "idle",
+     "save": "ready",
+     "shop": "browsing"
+    },
+    {
+     "e": "BACK",
+     "stack": "title>game>pause",
+     "nav": "idle",
+     "save": "ready",
+     "shop": "browsing"
+    }
+   ]
+  },
+  {
+   "name": "修复前｜再次进入设置，停在上次的标签页",
+   "pass": true,
+   "detail": "video",
+   "trace": [
+    {
+     "e": "OPEN:settings",
+     "stack": "title>settings",
+     "nav": "idle",
+     "save": "ready",
+     "shop": "browsing"
+    },
+    {
+     "e": "TAB",
+     "stack": "title>settings",
+     "nav": "idle",
+     "save": "ready",
+     "shop": "browsing"
+    },
+    {
+     "e": "BACK",
+     "stack": "title",
+     "nav": "idle",
+     "save": "ready",
+     "shop": "browsing"
+    },
+    {
+     "e": "OPEN:settings",
+     "stack": "title>settings",
+     "nav": "idle",
+     "save": "ready",
+     "shop": "browsing"
+    }
+   ]
+  },
+  {
+   "name": "修复前｜主菜单按返回先弹确认，不直接退出",
+   "pass": true,
+   "detail": "quitConfirm",
+   "trace": [
+    {
+     "e": "BACK",
+     "stack": "title",
+     "nav": "quitConfirm",
+     "save": "ready",
+     "shop": "browsing"
+    }
+   ]
+  },
+  {
+   "name": "修复前｜暂停只能从游戏中打开",
+   "pass": true,
+   "detail": [
+    "title"
+   ],
+   "trace": [
+    {
+     "e": "OPEN:pause",
+     "stack": "title",
+     "nav": "idle",
+     "save": "ready",
+     "shop": "browsing"
+    }
+   ]
+  },
+  {
+   "name": "修复前｜存档写入中按返回：页面应留在存档页",
+   "pass": false,
+   "detail": {
+    "save": "saving",
+    "stack": [
+     "title",
+     "game",
+     "pause"
+    ]
+   },
+   "trace": [
+    {
+     "e": "START",
+     "stack": "title>game",
+     "nav": "idle",
+     "save": "ready",
+     "shop": "browsing"
+    },
+    {
+     "e": "OPEN:pause",
+     "stack": "title>game>pause",
+     "nav": "idle",
+     "save": "ready",
+     "shop": "browsing"
+    },
+    {
+     "e": "OPEN:save",
+     "stack": "title>game>pause>save",
+     "nav": "idle",
+     "save": "ready",
+     "shop": "browsing"
+    },
+    {
+     "e": "SAVE",
+     "stack": "title>game>pause>save",
+     "nav": "idle",
+     "save": "saving",
+     "shop": "browsing"
+    },
+    {
+     "e": "BACK",
+     "stack": "title>game>pause",
+     "nav": "idle",
+     "save": "saving",
+     "shop": "browsing"
+    }
+   ]
+  },
+  {
+   "name": "修复前｜存档失败后可重试并成功",
+   "pass": true,
+   "detail": {
+    "save": "saved",
+    "saves": 1
+   },
+   "trace": [
+    {
+     "e": "START",
+     "stack": "title>game",
+     "nav": "idle",
+     "save": "ready",
+     "shop": "browsing"
+    },
+    {
+     "e": "OPEN:save",
+     "stack": "title>game>save",
+     "nav": "idle",
+     "save": "ready",
+     "shop": "browsing"
+    },
+    {
+     "e": "SAVE",
+     "stack": "title>game>save",
+     "nav": "idle",
+     "save": "saving",
+     "shop": "browsing"
+    },
+    {
+     "e": "IO_FAIL",
+     "stack": "title>game>save",
+     "nav": "idle",
+     "save": "failed",
+     "shop": "browsing"
+    },
+    {
+     "e": "RETRY",
+     "stack": "title>game>save",
+     "nav": "idle",
+     "save": "saving",
+     "shop": "browsing"
+    },
+    {
+     "e": "IO_OK",
+     "stack": "title>game>save",
+     "nav": "idle",
+     "save": "saved",
+     "shop": "browsing"
+    }
+   ]
+  },
+  {
+   "name": "修复前｜购买中断网：不扣币、不发货",
+   "pass": true,
+   "detail": {
+    "shop": "offline",
+    "coins": 100,
+    "items": 0
+   },
+   "trace": [
+    {
+     "e": "OPEN:shop",
+     "stack": "title>shop",
+     "nav": "idle",
+     "save": "ready",
+     "shop": "browsing"
+    },
+    {
+     "e": "BUY",
+     "stack": "title>shop",
+     "nav": "idle",
+     "save": "ready",
+     "shop": "confirm"
+    },
+    {
+     "e": "CONFIRM",
+     "stack": "title>shop",
+     "nav": "idle",
+     "save": "ready",
+     "shop": "purchasing"
+    },
+    {
+     "e": "NET_LOST",
+     "stack": "title>shop",
+     "nav": "idle",
+     "save": "ready",
+     "shop": "offline"
+    }
+   ]
+  },
+  {
+   "name": "修复前｜余额不足进入专门状态",
+   "pass": true,
+   "detail": {
+    "shop": "insufficient",
+    "coins": 10
+   },
+   "trace": [
+    {
+     "e": "OPEN:shop",
+     "stack": "title>shop",
+     "nav": "idle",
+     "save": "ready",
+     "shop": "browsing"
+    },
+    {
+     "e": "BUY",
+     "stack": "title>shop",
+     "nav": "idle",
+     "save": "ready",
+     "shop": "confirm"
+    },
+    {
+     "e": "CONFIRM",
+     "stack": "title>shop",
+     "nav": "idle",
+     "save": "ready",
+     "shop": "purchasing"
+    },
+    {
+     "e": "PAY_OK",
+     "stack": "title>shop",
+     "nav": "idle",
+     "save": "ready",
+     "shop": "done"
+    },
+    {
+     "e": "DISMISS",
+     "stack": "title>shop",
+     "nav": "idle",
+     "save": "ready",
+     "shop": "browsing"
+    },
+    {
+     "e": "BUY",
+     "stack": "title>shop",
+     "nav": "idle",
+     "save": "ready",
+     "shop": "confirm"
+    },
+    {
+     "e": "CONFIRM",
+     "stack": "title>shop",
+     "nav": "idle",
+     "save": "ready",
+     "shop": "purchasing"
+    },
+    {
+     "e": "PAY_OK",
+     "stack": "title>shop",
+     "nav": "idle",
+     "save": "ready",
+     "shop": "done"
+    },
+    {
+     "e": "DISMISS",
+     "stack": "title>shop",
+     "nav": "idle",
+     "save": "ready",
+     "shop": "browsing"
+    },
+    {
+     "e": "BUY",
+     "stack": "title>shop",
+     "nav": "idle",
+     "save": "ready",
+     "shop": "confirm"
+    },
+    {
+     "e": "CONFIRM",
+     "stack": "title>shop",
+     "nav": "idle",
+     "save": "ready",
+     "shop": "purchasing"
+    },
+    {
+     "e": "PAY_OK",
+     "stack": "title>shop",
+     "nav": "idle",
+     "save": "ready",
+     "shop": "done"
+    },
+    {
+     "e": "DISMISS",
+     "stack": "title>shop",
+     "nav": "idle",
+     "save": "ready",
+     "shop": "browsing"
+    },
+    {
+     "e": "BUY",
+     "stack": "title>shop",
+     "nav": "idle",
+     "save": "ready",
+     "shop": "confirm"
+    },
+    {
+     "e": "CONFIRM",
+     "stack": "title>shop",
+     "nav": "idle",
+     "save": "ready",
+     "shop": "insufficient"
+    }
+   ]
+  },
+  {
+   "name": "修复前｜确认弹窗里按返回：只关闭弹窗，仍在商店页",
+   "pass": false,
+   "detail": {
+    "shop": "browsing",
+    "stack": [
+     "title"
+    ]
+   },
+   "trace": [
+    {
+     "e": "OPEN:shop",
+     "stack": "title>shop",
+     "nav": "idle",
+     "save": "ready",
+     "shop": "browsing"
+    },
+    {
+     "e": "BUY",
+     "stack": "title>shop",
+     "nav": "idle",
+     "save": "ready",
+     "shop": "confirm"
+    },
+    {
+     "e": "BACK",
+     "stack": "title",
+     "nav": "idle",
+     "save": "ready",
+     "shop": "browsing"
+    }
+   ]
+  },
+  {
+   "name": "修复后｜设置从主菜单进入，返回回到主菜单",
+   "pass": true,
+   "detail": [
+    "title"
+   ],
+   "trace": [
+    {
+     "e": "OPEN:settings",
+     "stack": "title>settings",
+     "nav": "idle",
+     "save": "ready",
+     "shop": "browsing"
+    },
+    {
+     "e": "TAB",
+     "stack": "title>settings",
+     "nav": "idle",
+     "save": "ready",
+     "shop": "browsing"
+    },
+    {
+     "e": "BACK",
+     "stack": "title",
+     "nav": "idle",
+     "save": "ready",
+     "shop": "browsing"
+    }
+   ]
+  },
+  {
+   "name": "修复后｜设置从暂停进入，返回回到暂停而不是主菜单",
+   "pass": true,
+   "detail": [
+    "title",
+    "game",
+    "pause"
+   ],
+   "trace": [
+    {
+     "e": "START",
+     "stack": "title>game",
+     "nav": "idle",
+     "save": "ready",
+     "shop": "browsing"
+    },
+    {
+     "e": "OPEN:pause",
+     "stack": "title>game>pause",
+     "nav": "idle",
+     "save": "ready",
+     "shop": "browsing"
+    },
+    {
+     "e": "OPEN:settings",
+     "stack": "title>game>pause>settings",
+     "nav": "idle",
+     "save": "ready",
+     "shop": "browsing"
+    },
+    {
+     "e": "BACK",
+     "stack": "title>game>pause",
+     "nav": "idle",
+     "save": "ready",
+     "shop": "browsing"
+    }
+   ]
+  },
+  {
+   "name": "修复后｜再次进入设置，停在上次的标签页",
+   "pass": true,
+   "detail": "video",
+   "trace": [
+    {
+     "e": "OPEN:settings",
+     "stack": "title>settings",
+     "nav": "idle",
+     "save": "ready",
+     "shop": "browsing"
+    },
+    {
+     "e": "TAB",
+     "stack": "title>settings",
+     "nav": "idle",
+     "save": "ready",
+     "shop": "browsing"
+    },
+    {
+     "e": "BACK",
+     "stack": "title",
+     "nav": "idle",
+     "save": "ready",
+     "shop": "browsing"
+    },
+    {
+     "e": "OPEN:settings",
+     "stack": "title>settings",
+     "nav": "idle",
+     "save": "ready",
+     "shop": "browsing"
+    }
+   ]
+  },
+  {
+   "name": "修复后｜主菜单按返回先弹确认，不直接退出",
+   "pass": true,
+   "detail": "quitConfirm",
+   "trace": [
+    {
+     "e": "BACK",
+     "stack": "title",
+     "nav": "quitConfirm",
+     "save": "ready",
+     "shop": "browsing"
+    }
+   ]
+  },
+  {
+   "name": "修复后｜暂停只能从游戏中打开",
+   "pass": true,
+   "detail": [
+    "title"
+   ],
+   "trace": [
+    {
+     "e": "OPEN:pause",
+     "stack": "title",
+     "nav": "idle",
+     "save": "ready",
+     "shop": "browsing"
+    }
+   ]
+  },
+  {
+   "name": "修复后｜存档写入中按返回：页面应留在存档页",
+   "pass": true,
+   "detail": {
+    "save": "saving",
+    "stack": [
+     "title",
+     "game",
+     "pause",
+     "save"
+    ]
+   },
+   "trace": [
+    {
+     "e": "START",
+     "stack": "title>game",
+     "nav": "idle",
+     "save": "ready",
+     "shop": "browsing"
+    },
+    {
+     "e": "OPEN:pause",
+     "stack": "title>game>pause",
+     "nav": "idle",
+     "save": "ready",
+     "shop": "browsing"
+    },
+    {
+     "e": "OPEN:save",
+     "stack": "title>game>pause>save",
+     "nav": "idle",
+     "save": "ready",
+     "shop": "browsing"
+    },
+    {
+     "e": "SAVE",
+     "stack": "title>game>pause>save",
+     "nav": "idle",
+     "save": "saving",
+     "shop": "browsing"
+    },
+    {
+     "e": "BACK",
+     "stack": "title>game>pause>save",
+     "nav": "idle",
+     "save": "saving",
+     "shop": "browsing"
+    }
+   ]
+  },
+  {
+   "name": "修复后｜存档失败后可重试并成功",
+   "pass": true,
+   "detail": {
+    "save": "saved",
+    "saves": 1
+   },
+   "trace": [
+    {
+     "e": "START",
+     "stack": "title>game",
+     "nav": "idle",
+     "save": "ready",
+     "shop": "browsing"
+    },
+    {
+     "e": "OPEN:save",
+     "stack": "title>game>save",
+     "nav": "idle",
+     "save": "ready",
+     "shop": "browsing"
+    },
+    {
+     "e": "SAVE",
+     "stack": "title>game>save",
+     "nav": "idle",
+     "save": "saving",
+     "shop": "browsing"
+    },
+    {
+     "e": "IO_FAIL",
+     "stack": "title>game>save",
+     "nav": "idle",
+     "save": "failed",
+     "shop": "browsing"
+    },
+    {
+     "e": "RETRY",
+     "stack": "title>game>save",
+     "nav": "idle",
+     "save": "saving",
+     "shop": "browsing"
+    },
+    {
+     "e": "IO_OK",
+     "stack": "title>game>save",
+     "nav": "idle",
+     "save": "saved",
+     "shop": "browsing"
+    }
+   ]
+  },
+  {
+   "name": "修复后｜购买中断网：不扣币、不发货",
+   "pass": true,
+   "detail": {
+    "shop": "offline",
+    "coins": 100,
+    "items": 0
+   },
+   "trace": [
+    {
+     "e": "OPEN:shop",
+     "stack": "title>shop",
+     "nav": "idle",
+     "save": "ready",
+     "shop": "browsing"
+    },
+    {
+     "e": "BUY",
+     "stack": "title>shop",
+     "nav": "idle",
+     "save": "ready",
+     "shop": "confirm"
+    },
+    {
+     "e": "CONFIRM",
+     "stack": "title>shop",
+     "nav": "idle",
+     "save": "ready",
+     "shop": "purchasing"
+    },
+    {
+     "e": "NET_LOST",
+     "stack": "title>shop",
+     "nav": "idle",
+     "save": "ready",
+     "shop": "offline"
+    }
+   ]
+  },
+  {
+   "name": "修复后｜余额不足进入专门状态",
+   "pass": true,
+   "detail": {
+    "shop": "insufficient",
+    "coins": 10
+   },
+   "trace": [
+    {
+     "e": "OPEN:shop",
+     "stack": "title>shop",
+     "nav": "idle",
+     "save": "ready",
+     "shop": "browsing"
+    },
+    {
+     "e": "BUY",
+     "stack": "title>shop",
+     "nav": "idle",
+     "save": "ready",
+     "shop": "confirm"
+    },
+    {
+     "e": "CONFIRM",
+     "stack": "title>shop",
+     "nav": "idle",
+     "save": "ready",
+     "shop": "purchasing"
+    },
+    {
+     "e": "PAY_OK",
+     "stack": "title>shop",
+     "nav": "idle",
+     "save": "ready",
+     "shop": "done"
+    },
+    {
+     "e": "DISMISS",
+     "stack": "title>shop",
+     "nav": "idle",
+     "save": "ready",
+     "shop": "browsing"
+    },
+    {
+     "e": "BUY",
+     "stack": "title>shop",
+     "nav": "idle",
+     "save": "ready",
+     "shop": "confirm"
+    },
+    {
+     "e": "CONFIRM",
+     "stack": "title>shop",
+     "nav": "idle",
+     "save": "ready",
+     "shop": "purchasing"
+    },
+    {
+     "e": "PAY_OK",
+     "stack": "title>shop",
+     "nav": "idle",
+     "save": "ready",
+     "shop": "done"
+    },
+    {
+     "e": "DISMISS",
+     "stack": "title>shop",
+     "nav": "idle",
+     "save": "ready",
+     "shop": "browsing"
+    },
+    {
+     "e": "BUY",
+     "stack": "title>shop",
+     "nav": "idle",
+     "save": "ready",
+     "shop": "confirm"
+    },
+    {
+     "e": "CONFIRM",
+     "stack": "title>shop",
+     "nav": "idle",
+     "save": "ready",
+     "shop": "purchasing"
+    },
+    {
+     "e": "PAY_OK",
+     "stack": "title>shop",
+     "nav": "idle",
+     "save": "ready",
+     "shop": "done"
+    },
+    {
+     "e": "DISMISS",
+     "stack": "title>shop",
+     "nav": "idle",
+     "save": "ready",
+     "shop": "browsing"
+    },
+    {
+     "e": "BUY",
+     "stack": "title>shop",
+     "nav": "idle",
+     "save": "ready",
+     "shop": "confirm"
+    },
+    {
+     "e": "CONFIRM",
+     "stack": "title>shop",
+     "nav": "idle",
+     "save": "ready",
+     "shop": "insufficient"
+    }
+   ]
+  },
+  {
+   "name": "修复后｜确认弹窗里按返回：只关闭弹窗，仍在商店页",
+   "pass": true,
+   "detail": {
+    "shop": "browsing",
+    "stack": [
+     "title",
+     "shop"
+    ]
+   },
+   "trace": [
+    {
+     "e": "OPEN:shop",
+     "stack": "title>shop",
+     "nav": "idle",
+     "save": "ready",
+     "shop": "browsing"
+    },
+    {
+     "e": "BUY",
+     "stack": "title>shop",
+     "nav": "idle",
+     "save": "ready",
+     "shop": "confirm"
+    },
+    {
+     "e": "BACK",
+     "stack": "title>shop",
+     "nav": "idle",
+     "save": "ready",
+     "shop": "browsing"
+    }
+   ]
+  }
+ ],
+ "fuzz": {
+  "修复前": {
+   "runs": 1000,
+   "steps": 50000,
+   "ms": 315.4,
+   "violations": {
+    "emptyStack": 0,
+    "negCoins": 0,
+    "pauseOutsideGame": 0,
+    "dupTop": 0,
+    "leftWhileSaving": 228,
+    "leftShopInModal": 232
+   },
+   "exited": 0,
+   "maxDepth": 18
+  },
+  "修复后": {
+   "runs": 1000,
+   "steps": 50000,
+   "ms": 335.5,
+   "violations": {
+    "emptyStack": 0,
+    "negCoins": 0,
+    "pauseOutsideGame": 0,
+    "dupTop": 0,
+    "leftWhileSaving": 0,
+    "leftShopInModal": 0
+   },
+   "exited": 0,
+   "maxDepth": 18
+  }
+ }
+}

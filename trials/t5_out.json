@@ -1,0 +1,35 @@
+{
+ "repo": "mdqinc/SDL_GameControllerDB",
+ "commit": "060d36025027e37b56bf84bb7d98c3cda66c1bdf",
+ "url": "https://raw.githubusercontent.com/mdqinc/SDL_GameControllerDB/060d36025027e37b56bf84bb7d98c3cda66c1bdf/gamecontrollerdb.txt",
+ "mappings": 2304,
+ "platforms": {
+  "Windows": 874,
+  "Linux": 756,
+  "Mac OS X": 333,
+  "Android": 299,
+  "iOS": 42
+ },
+ "key_coverage": {
+  "a": 0.997,
+  "b": 0.994,
+  "x": 0.948,
+  "y": 0.947,
+  "back": 0.899,
+  "start": 0.964,
+  "leftshoulder": 0.936,
+  "lefttrigger": 0.865,
+  "dpup": 0.95,
+  "guide": 0.494,
+  "paddle1": 0.039,
+  "misc1": 0.062,
+  "touchpad": 0.05
+ },
+ "name_families": {
+  "nintendo": 114,
+  "playstation": 345,
+  "xbox": 256,
+  "other": 1589
+ },
+ "note": "SDL 的 a/b/x/y 指按键位置（下/右/左/上），不是印字；任天堂手柄印字 A 在右侧，所以「确认 / 返回」的按键提示必须按手柄家族换图标与文案。"
+}

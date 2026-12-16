@@ -1,0 +1,90 @@
+# -*- coding: utf-8 -*-
+# 方向 14 · 20 个 GitHub 项目（repo: 检索与 listCommits 核验：2026-12-17 06:27–06:29 上海时间，samples/raw-info.json 写入于 06:29:06）
+import json
+from datetime import datetime, timedelta
+from pathlib import Path
+RAW = json.loads((Path(__file__).resolve().parent / "samples" / "raw-info.json").read_text(encoding="utf-8"))
+def sh_date(z):
+    return (datetime.strptime(z, "%Y-%m-%dT%H:%M:%SZ") + timedelta(hours=8)).strftime("%Y-%m-%d")
+LIC = {"MonoGame/MonoGame": "NOASSERTION（Ms-PL 与 MIT 混合，见仓库 LICENSE）", "Unity-Technologies/InputSystem": "NOASSERTION（Unity Companion License）",
+       "formatjs/formatjs": "未声明 SPDX（各子包 MIT，见 package.json）"}
+R = [
+ ("statelyai/xstate", 35, 27, 18, 10, "实测通过", "状态机与状态图：并行区域、守卫、history、actor",
+  "把「返回栈 + 弹窗 + 存档 / 购买异常态」写成可执行的状态流转表，并用随机事件做模糊测试",
+  "输入：返回 / 确认 / 网络事件 / 焦点：— / 状态：返回栈、存档、商店三区并行 / 文本：—",
+  "t2（xstate 5.33.5）：10 条定向用例。修复前 8/10：写入中按返回、确认框里按返回都被两层同时处理。加「输入所有权」守卫后 10/10；1000 局 × 50 步随机测试，越界 228 + 232 次 → 0",
+  "cd trials && npm i && node t2_xstate_backstack.mjs", ["parallel", "guard", "stateIn"]),
+ ("NoriginMedia/Norigin-Spatial-Navigation", 37, 24, 15, 9, "实测通过", "React 空间导航：方向键在可聚焦元素之间按位置移动，分组记忆上次焦点",
+  "背包网格、标签栏、按钮区之间的方向键邻接与焦点记忆",
+  "输入：方向键 / 回车 / 焦点：按几何位置 + 分组记忆 / 状态：focusKey / 文本：—",
+  "t3（3.4.0）：背包 9/9 步符合预期（行尾不换行、越界进分类栏、回来落在记忆格子）；但 document.activeElement 一直是 BODY、页面 0 个 tabindex：焦点是虚拟的，读屏和 Tab 键不跟随",
+  "cd trials && node t3_norigin_focus.mjs", ["useFocusable", "saveLastFocusedChild"]),
+ ("tryggvigy/pseudo-localization", 34, 24, 14, 9, "实测通过", "伪本地化：把英文换成带重音的拉长字符，提前暴露溢出和漏翻译",
+  "上线前跑一遍，找出所有文本区的溢出", "输入：界面字符串 / 焦点：— / 状态：— / 文本：拉长 + 重音",
+  "t4（3.1.3）：25 条系统 UI 文案按中文宽度排版。中文 0 溢出，英文 6，伪本地化 13（字符数平均 ×1.28）；允许两行后剩 2，只缩字号到 12px 剩 6",
+  "cd trials && node t4_pseudo_overflow.mjs", ["accented", "bidi"]),
+ ("mdqinc/SDL_GameControllerDB", 33, 24, 12, 9, "实测通过", "社区维护的手柄映射数据库（SDL 格式），按位置描述 a/b/x/y",
+  "按键提示要按手柄家族换图标；功能不要绑在覆盖率低的键上", "输入：手柄 GUID → 按键位置 / 焦点：— / 状态：— / 文本：按键提示",
+  "t5：2,304 条映射（Windows 874 / Linux 756 / macOS 333 / Android 299 / iOS 42）；guide 键覆盖 49.4%，back 89.9%，start 96.4%；名称含任天堂系 114 条",
+  "cd trials && python3 t5_gamecontrollerdb.py <commit>", ["mapping", "GUID"]),
+ ("godotengine/godot-demo-projects", 33, 23, 12, 9, "源码或文档可见", "Godot 官方示例：GUI、手柄测试、多语言、存档等独立小项目",
+  "系统 UI 的引擎侧参照：focus_neighbor、ui_cancel、TranslationServer", "输入：InputMap / 焦点：Control 焦点邻居 / 状态：场景切换 / 文本：翻译表",
+  "源码可见；未运行（需要 Godot 编辑器）", "git clone --depth 1 https://github.com/godotengine/godot-demo-projects", ["gui", "joypads", "translation"]),
+ ("godotengine/godot", 30, 24, 13, 9, "源码或文档可见", "开源引擎；Control 节点内建焦点、focus_neighbor_*、ui_accept / ui_cancel 动作",
+  "文档里的「焦点邻居」写法可以直接对应引擎属性", "输入：InputMap 动作 / 焦点：focus_neighbor、focus_mode / 状态：— / 文本：auto_translate",
+  "源码与文档可见；未运行", "git clone --depth 1 https://github.com/godotengine/godot", ["Control", "focus_neighbor"]),
+ ("mikke89/RmlUi", 31, 23, 12, 9, "源码或文档可见", "C++ 游戏 UI 库，用 HTML/CSS 子集写界面，支持 nav-up/down/left/right 属性",
+  "设计稿里的焦点邻接可以写成 RCSS 的 nav 属性", "输入：键盘 / 手柄 / 焦点：nav-* 属性 / 状态：数据绑定 / 文本：本地化接口",
+  "源码与文档可见；未运行", "git clone --depth 1 https://github.com/mikke89/RmlUi", ["RCSS", "nav-up"]),
+ ("i18next/i18next", 28, 24, 13, 9, "源码或文档可见", "JavaScript 国际化：复数、插值、上下文、回退语言",
+  "「获得 N 个物品」这类拼接文案用复数和插值处理", "输入：键值 / 焦点：— / 状态：语言切换 / 文本：复数、插值",
+  "源码与文档可见；未运行", "npm i i18next", ["plural", "interpolation"]),
+ ("projectfluent/fluent.js", 28, 23, 13, 8, "源码或文档可见", "Mozilla Fluent 的 JS 实现，把语法差异交给译者处理",
+  "语序、性别、复数由翻译文件决定，代码不拼接", "输入：.ftl / 焦点：— / 状态：— / 文本：选择器",
+  "源码与文档可见；最近提交 2026-01；未运行", "npm i @fluent/bundle", ["ftl", "selector"]),
+ ("Unity-Technologies/InputSystem", 30, 22, 12, 6, "源码或文档可见", "Unity 新输入系统：动作映射、设备切换、改键（rebinding）",
+  "「按键提示跟随最后使用的设备」和「改键后提示同步」的实现参照", "输入：Action Map / 焦点：EventSystem / 状态：控制方案切换 / 文本：绑定显示字符串",
+  "源码可见；Unity Companion License，维护分扣分；未运行", "git clone --depth 1 https://github.com/Unity-Technologies/InputSystem", ["rebinding", "control scheme"]),
+ ("ocornut/imgui", 27, 22, 12, 9, "源码或文档可见", "即时模式 GUI，常用于游戏工具和调试界面，支持键盘 / 手柄导航",
+  "开发期调试菜单的导航规则参照", "输入：键盘 / 手柄 / 焦点：NavEnableGamepad / 状态：— / 文本：—",
+  "源码可见；未运行", "git clone --depth 1 https://github.com/ocornut/imgui", ["nav", "gamepad"]),
+ ("bevyengine/bevy", 25, 22, 11, 9, "源码或文档可见", "Rust 数据驱动引擎，UI 模块含输入焦点与方向导航",
+  "ECS 引擎里焦点与导航怎样拆成组件", "输入：gamepad / 焦点：方向导航 / 状态：States / 文本：—",
+  "源码可见；未运行", "cargo new demo && cargo add bevy", ["ECS", "focus"]),
+ ("gdquest-demos/godot-open-rpg", 28, 20, 10, 8, "源码或文档可见", "开源 RPG 示例：回合战斗、背包、对话、菜单",
+  "完整小项目里系统页面之间怎样跳转", "输入：InputMap / 焦点：菜单 / 状态：场景栈 / 文本：—",
+  "源码可见；未运行", "git clone --depth 1 https://github.com/gdquest-demos/godot-open-rpg", ["RPG", "menus"]),
+ ("formatjs/formatjs", 25, 22, 12, 7, "源码或文档可见", "ICU MessageFormat、数字 / 日期 / 复数格式化",
+  "价格、时长、千分位按语言格式化", "输入：ICU 消息 / 焦点：— / 状态：— / 文本：数字与复数",
+  "源码可见；未运行", "npm i intl-messageformat", ["ICU"]),
+ ("luke-chang/js-spatial-navigation", 30, 20, 10, 5, "源码或文档可见", "不依赖框架的空间导航库，按区域（section）管理焦点",
+  "「区域 + 默认元素 + 离开方向」的写法适合直接写进交互文档", "输入：方向键 / 焦点：section、enterTo、leaveFor / 状态：— / 文本：—",
+  "源码可见；最近提交 2022-03，维护分扣分；未运行", "npm i js-spatial-navigation", ["section", "leaveFor"]),
+ ("phaserjs/phaser", 24, 20, 10, 9, "源码或文档可见", "HTML5 2D 游戏框架，含键盘 / 手柄输入与场景管理",
+  "网页小游戏里的暂停、场景栈实现参照", "输入：Keyboard、Gamepad 插件 / 焦点：需自建 / 状态：Scene 管理 / 文本：—",
+  "源码可见；未运行", "npm i phaser", ["Scene", "Gamepad"]),
+ ("alvaromontoro/gamecontroller.js", 28, 20, 9, 5, "源码或文档可见", "浏览器 Gamepad API 的事件封装",
+  "网页线框 demo 接手柄时的按键事件参照", "输入：Gamepad API / 焦点：— / 状态：连接 / 断开事件 / 文本：—",
+  "源码可见；最近提交 2022-01；未运行", "npm i gamecontroller.js", ["Gamepad API"]),
+ ("libgdx/libgdx", 23, 20, 10, 9, "源码或文档可见", "Java 跨平台游戏框架，scene2d.ui 提供表格布局与控件",
+  "表格式布局对应设置页、商店列表", "输入：InputProcessor / 焦点：Stage 键盘焦点 / 状态：Screen / 文本：I18NBundle",
+  "源码可见；未运行", "git clone --depth 1 https://github.com/libgdx/libgdx", ["scene2d", "I18NBundle"]),
+ ("raysan5/raygui", 22, 18, 9, 9, "源码或文档可见", "raylib 的即时模式 GUI，适合小游戏和工具",
+  "极简游戏里菜单控件的最小集合", "输入：鼠标 / 键盘 / 焦点：— / 状态：— / 文本：—",
+  "源码可见；未运行", "git clone --depth 1 https://github.com/raysan5/raygui", ["immediate mode"]),
+ ("MonoGame/MonoGame", 20, 20, 10, 7, "源码或文档可见", "C# 跨平台游戏框架（XNA 继承者），含手柄输入",
+  "主机平台手柄输入与断开检测参照", "输入：GamePad.GetState / 焦点：需自建 / 状态：— / 文本：—",
+  "源码可见；未运行", "dotnet new install MonoGame.Templates.CSharp", ["GamePad"]),
+]
+REPOS = []
+for name, fit, collab, track, maint, status, mech, borrow, where, ev, cmd, ctrl in R:
+    x = RAW[name]
+    REPOS.append((name, x["sha"][:7], sh_date(x["date"]), int(x["stars"]), LIC.get(name, x.get("lic") or "未声明"), fit, collab, track, maint, status, mech, borrow, where, ev, cmd, ctrl))
+EXCLUDED = {
+ "WICG/spatial-navigation": "仓库已归档（archived=true）；CSS 空间导航草案只作背景参考",
+ "bbc/lrud": "仓库已归档（最近提交 2023-06）",
+ "heroiclabs/nakama": "游戏后端服务，与系统 UI 线框和文档关系弱",
+ "YarnSpinnerTool/YarnSpinner": "对话叙事工具，不属于通用系统 UI",
+ "inkle/ink": "叙事脚本语言，不属于通用系统 UI",
+ "libsdl-org/SDL": "与 SDL_GameControllerDB 重叠，映射数据以 DB 为准",
+}
